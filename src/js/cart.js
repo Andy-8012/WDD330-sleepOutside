@@ -1,5 +1,6 @@
 import { getLocalStorage } from "./utils.mjs";
 function renderCartContents() {
+<<<<<<< HEAD
 
   const cartItems = getLocalStorage("so-cart");
   const productList = document.querySelector(".product-list");
@@ -10,6 +11,12 @@ function renderCartContents() {
   const htmlItems = cartItems.map(cartItemTemplate);
   productList.innerHTML = htmlItems.join("");
 
+=======
+  const items = getLocalStorage("selectedItems");
+  const htmlItems = items.map((item) => cartItemTemplate(item));
+
+  document.querySelector(".product-list").innerHTML = htmlItems.join("");
+>>>>>>> 28151a9 (updates)
 }
 
 function cartItemTemplate(item) {
