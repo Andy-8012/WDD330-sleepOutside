@@ -13,10 +13,22 @@ function renderCartContents() {
 
 =======
   const items = getLocalStorage("selectedItems");
-  const htmlItems = items.map((item) => cartItemTemplate(item));
+  
+  if (items.length > 0 ){
+    const htmlItems = items.map((item) => cartItemTemplate(item));
+    document.querySelector(". product-list").innerHTML = htmlItems.join("");
+  } else{
+    document.querySelector(". product-list").innerHTML =`<li cart-card empty>
+    <p>Cart is empty</p>
+    </li>`;
 
+<<<<<<< HEAD
   document.querySelector(".product-list").innerHTML = htmlItems.join("");
 >>>>>>> 28151a9 (updates)
+=======
+  }
+  
+>>>>>>> c91b799 (fixed empty card error: cart.html)
 }
 
 function cartItemTemplate(item) {
