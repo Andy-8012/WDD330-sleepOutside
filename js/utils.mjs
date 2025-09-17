@@ -21,3 +21,17 @@ export function setClick(selector, callback) {
   });
   qs(selector).addEventListener("click", callback);
 }
+//loads the template for our items in the js
+ export async function loadTemplate(path){
+  const res = await fetch(path);
+  const string = await res.text();
+  return string;
+ }
+ export function renderHTML(selector, template, callback,data) {
+  const element = qs(selector);
+  element.innerHTML = template;
+  //adding for cart dynamic load
+  if (callback){
+    callback(data);
+  }
+}

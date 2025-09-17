@@ -14,7 +14,7 @@
         hrefAndDetails.setAttribute('data-id', tent.id);
         brand.textContent = tent.Brand.Name;
         name.textContent = tent.Name;
-        photo.src = tent.Image.replace('../','./');
+        photo.src = tent.Image;
         lp.textContent = tent.ListPrice;
         
         
